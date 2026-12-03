@@ -9,7 +9,6 @@ export function project_list_manager(){
         for (let project of projectList){
             if (project.id==id){
                 project.name = name;
-                displayProjects();
             }
         }
     }
@@ -21,7 +20,6 @@ export function project_list_manager(){
                 if (index !== -1) {
                     projectList.splice(index, 1);
                 }
-                displayProjects();
             }
         }
     }
