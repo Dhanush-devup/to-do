@@ -51,5 +51,14 @@ export function project_manager( ){
     function addTask(project,task){
         project.todos.push(task);
     }
-    return {viewTodo,delTask,addTask}
+    function editTask (project , todoId , updates){
+        const todo = project.todos.find(t => t.id===todoId);
+        if (!todo) return ;
+
+        for (const [key, value] of Object.entries(updates)) {
+            const allowed = ["title", "description", "dueDate", "priority"];
+            if (allowed.includes(key)) todo[key] = value ;
+        }
+    }
+    return {viewTodo,delTask,addTask,editTask};
 }
