@@ -5,8 +5,9 @@ export function  Todo(title , description,dueDate,priority){
     return { id,title , description , dueDate , priority , completed:false};
 }
 
-export function Project(name){
+export function Project(name , isAll = false){
     const todos = [];
     let id = crypto.randomUUID();//generate randomly 
-    return {name , todos,id};
+    // let isAll = false;
+    return {name , todos,id,isAll};
 }

@@ -4,7 +4,7 @@ import { Project ,Todo} from "./class.js";
 import { listenProjectForm , displayProjects ,modifyProjects} from "./projectForm.js";
 
 export let projectList = [];
-projectList.push(new Project("All projects"));
+projectList.push(new Project("All projects",true));
 
 
 export function add_project(project){

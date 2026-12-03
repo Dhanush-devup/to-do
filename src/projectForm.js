@@ -36,8 +36,9 @@ export function displayProjects(){
         const p = document.createElement("p");
         p.textContent = project.name;
         p.classList.add("project_name");
-
-
+        p.classList.add("project_ele");
+        div.append(p);
+        if (project.isAll==false){
         const edit_btt = document.createElement("button");
         edit_btt.textContent = "edit";
         edit_btt.className = 'btt edit_project';
@@ -47,8 +48,9 @@ export function displayProjects(){
         del_btt.textContent = "del";
         del_btt.className = "btt del_project";
         del_btt.dataset.projectId = project.id;
-
-        div.append(p,edit_btt,del_btt);
+        div.append(edit_btt,del_btt);
+        }
+        
         project_dashboard.append(div);
     }
 }
