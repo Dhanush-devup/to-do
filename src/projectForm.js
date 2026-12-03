@@ -35,7 +35,7 @@ export function displayProjects(){
 
         const p = document.createElement("p");
         p.textContent = project.name;
-        p.classList.add("project_ele");
+        p.classList.add("project_name");
 
 
         const edit_btt = document.createElement("button");
@@ -58,10 +58,11 @@ export function modifyProjects(){
 
     project_dashboard.addEventListener('click',function(e){
         const project_ele = e.target.closest(".project_ele");
+        if (!project_ele) return;
         let project_name = project_ele.dataset.name;
         let project_id = project_ele.dataset.projectId;
         const projectListManager = project_list_manager();
-        if (!project_ele) return;
+        
 
         if (e.target.classList.contains("project_ele")){
             //display or select the project
