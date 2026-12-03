@@ -1,6 +1,6 @@
-//projectform.js
+//projectform.js dom part of the project
 
-import { project_manager ,project_list_manager} from "./projectManager.js";
+import { project_manager ,project_list_manager, setSelected, getSelected} from "./projectManager.js";
 import { add_project,projectList } from "./index.js";
 import { Project } from "./class.js";
 const projectform = document.querySelector("#new_project_form");
@@ -36,7 +36,7 @@ export function displayProjects(){
         const p = document.createElement("p");
         p.textContent = project.name;
         p.classList.add("project_name");
-        p.classList.add("project_ele");
+        // p.classList.add("project_ele");
         div.append(p);
         if (project.isAll==false){
         const edit_btt = document.createElement("button");
@@ -69,10 +69,11 @@ export function modifyProjects(){
         if (e.target.classList.contains("project_ele")){
             //display or select the project
             //TODO
-            
-            console.log("prject selected...")
+            setSelected(project_id);
+            console.log("the project is selected...");
+            console.log(getSelected());
         }
-        else if (e.target.classList.contains("edit_project")){
+        if (e.target.classList.contains("edit_project")){
             //rename the project
             console.log("rename selected...");
             
@@ -100,6 +101,13 @@ export function modifyProjects(){
             console.log("delete selected...")
             projectListManager.delProject(project_id);
             displayProjects();
+        }
+        else{ 
+            //display or select the project
+            //TODO
+            setSelected(project_id);
+            console.log("the project is selected...");
+            console.log(getSelected());
         }
     })
 

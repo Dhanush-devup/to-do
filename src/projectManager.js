@@ -1,8 +1,18 @@
-//project.js
+//project.js  logic part of the prject ...
 import {Todo , Project} from "./class.js";
 import { add_project,projectList } from "./index.js";
 import {  displayProjects } from "./projectForm.js";
 
+
+let selectedProject = null;   // null = "All projects"
+
+export function getSelected() {
+  return selectedProject;
+}
+
+export function setSelected(id) {
+  selectedProject = id;
+}
 
 export function project_list_manager(){
     function rename(id,name){
