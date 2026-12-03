@@ -45,10 +45,3 @@ export function project_manager( ){
     }
     return {viewTodo,delTask,addTask}
 }
-
-
-export function taskManager(){
-    function updateTask(title , description,dueDate,priority,completed){
-        return { id,title , description , dueDate , priority , completed:false};
-    }
-}
