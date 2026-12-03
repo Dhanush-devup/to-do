@@ -60,5 +60,11 @@ export function project_manager( ){
             if (allowed.includes(key)) todo[key] = value ;
         }
     }
-    return {viewTodo,delTask,addTask,editTask};
+    function toggleComplete(project , todoId){
+        const todo = project.todos.find(t=>t.id===todoId);
+        if (!todo) return ;
+
+        todo.completed = !todo.completed;
+    }
+    return {viewTodo,delTask,addTask,editTask,toggleComplete};
 }
