@@ -65,14 +65,6 @@ export function modifyProjects(){
         let project_id = project_ele.dataset.projectId;
         const projectListManager = project_list_manager();
         
-
-        if (e.target.classList.contains("project_ele")){
-            //display or select the project
-            //TODO
-            setSelected(project_id);
-            console.log("the project is selected...");
-            console.log(getSelected());
-        }
         if (e.target.classList.contains("edit_project")){
             //rename the project
             console.log("rename selected...");
