@@ -3,6 +3,7 @@ import "./styles.css";
 import { Project ,Todo} from "./class.js";
 import { listenProjectForm , displayProjects ,modifyProjects} from "./projectForm.js";
 import { setSelected , project_manager } from "./projectManager.js";
+import { todo } from "./todo_display.js";
 
 export let projectList = [];
 let allprojects = new Project("All projects",true);
@@ -26,6 +27,7 @@ export function add_project(project){
 listenProjectForm();
 displayProjects();
 modifyProjects();
+todo().displayTodo(allprojects);
 
 const dialog = document.querySelector("#hello");
 // dialog.showModal();

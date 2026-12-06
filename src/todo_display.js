@@ -26,19 +26,38 @@ export function todo(id){
     }
 
     function displayTodo(project){
-        const todo_board = document.querySelector(".new_todo");
+        const todo_board = document.querySelector(".todo_list");
         todo_board.innerHTML = "";
 
+        const project_name = document.createElement("h2");
+        project_name.textContent = project.name;
+        todo_board.append(project_name);
+        if (project.todos.length == 0)  {
+            const description = document.createElement("p");
+            description.textContent = "No todos in this project ...";
+            todo_board.append(description);
+            return ;
+        }
 
         for (let todo of project.todos ){
             const div = document.createElement("div");
-            const title = document.createElement("h2");
+            div.classList.add("todo_card");
+            const title = document.createElement("h3");
             const description = document.createElement("p");
+            description.classList.add("todo_description");
+            const duedate = document.createElement("p");
+            duedate.classList.add("todo_duedate");
+            const priority = document.createElement("p");
+            priority.classList.add("todo_priority");
+            const completed = document.createElement("p");
+            completed.classList.add("todo_complete_status");
 
             title.textContent = todo.title;
             description.textContent = todo.description;
-
-            div.append(title,description);
+            duedate.textContent = todo.dueDate;
+            priority.textContent = todo.priority;
+            completed.textContent  = todo.completed;
+            div.append(title,description,duedate,priority,completed);
             todo_board.append(div);
         }
     }
