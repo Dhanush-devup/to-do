@@ -1,6 +1,8 @@
 // we have to handle all the display , modification , deletion logic for the main part of the part which is todo .
 // it starts with selecting the project .
 
+import { getSelected } from "./projectManager";
+
 export function todo(id){
     function displayTodoBtt(){
 
@@ -20,6 +22,10 @@ export function todo(id){
     }
 
     function openDialog(){
+        
+    }
+
+    function displayTodo(){
         
     }
 }
