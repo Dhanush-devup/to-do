@@ -3,6 +3,8 @@
 import { project_manager ,project_list_manager, setSelected, getSelected} from "./projectManager.js";
 import { add_project,projectList } from "./index.js";
 import { Project } from "./class.js";
+import { todo } from "./todo_display.js";
+
 const projectform = document.querySelector("#new_project_form");
 
 export function listenProjectForm(){
@@ -97,9 +99,13 @@ export function modifyProjects(){
         else{ 
             //display or select the project
             //TODO
+
             setSelected(project_id);
             console.log("the project is selected...");
-            console.log(getSelected());
+            let selected = getSelected() 
+            console.log(selected);
+            let todo_display = todo();
+            todo_display.displayTodo(projectList.find(p=>p.id === selected));
         }
     })
 
