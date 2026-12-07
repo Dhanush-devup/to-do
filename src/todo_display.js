@@ -14,6 +14,7 @@ export function todo(){
         displayTodoBtt();
         listenNewTaskForm();
         listenCloseBtt();
+        listenTodoList();
     }
 
     function displayTodoBtt(){
@@ -62,6 +63,7 @@ export function todo(){
         for (let todo of project.todos){
             const div = document.createElement("div");
             div.classList.add("todo_card");
+            div.dataset.todo_id = todo.id;
             const title = document.createElement("h3");
             const description = document.createElement("p");
             description.classList.add("todo_description");
@@ -72,14 +74,39 @@ export function todo(){
             const completed = document.createElement("p");
             completed.classList.add("todo_complete_status");
 
+            const edit_btt = document.createElement("button");
+            edit_btt.classList.add("todo_edit_btt");
+
+
+            const del_btt = document.createElement("button");
+            del_btt.classList.add("todo_delete_btt");
+
             title.textContent = todo.title;
             description.textContent = todo.description;
             duedate.textContent = todo.dueDate;
             priority.textContent = todo.priority;
             completed.textContent = todo.completed;
-            div.append(title, description, duedate, priority, completed);
+            edit_btt.textContent = "Edit";
+            del_btt.textContent = "DELETE";
+            div.append(title, description, duedate, priority, completed,edit_btt,del_btt);
             todo_board.append(div);
         }
+    }
+    
+
+    function listenTodoList(){
+        const todo_list = document.querySelector(".todo_list");
+        todo_list.addEventListener('click',function(e){
+            if (e.target.classList.contains('todo_edit_btt')){
+
+            }
+            else if (e.target.classList.contains('todo_delete_btt')){
+                let project = projectList.find(p=> p.id === getSelected());
+                let todo_id = (e.target.closest(".todo_card")).dataset.todo_id;
+                project_manager().delTask(project,todo_id);
+                displayTodo(project);
+            }
+        })
     }
 
     return { init, displayTodo };

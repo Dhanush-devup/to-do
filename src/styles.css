@@ -43,3 +43,10 @@ header{
     flex-direction: row;
     justify-content: space-evenly;
 }
+
+
+.todo_card{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black ;
+}

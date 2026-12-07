@@ -41,9 +41,9 @@ export function project_manager( ){
             console.log(task);
         }
     }
-    function delTask(project,task){
+    function delTask(project,taskId){
         for (let i=0;i < project.todos.length;i++){
-            if (project.todos[i].id==task.id){
+            if (project.todos[i].id==taskId){
                 project.todos.splice(i,1);
             }
         }
