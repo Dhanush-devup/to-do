@@ -1,28 +1,53 @@
 // we have to handle all the display , modification , deletion logic for the main part of the part which is todo .
 // it starts with selecting the project .
 
-import { getSelected } from "./projectManager.js";
+import { Todo } from "./class.js";
+import { projectList } from "./index.js";
+import { getSelected, project_manager } from "./projectManager.js";
 
-export function todo(id){
+export function todo(){
     function displayTodoBtt(){
 
         const todo_btt= document.querySelector(".new_todo");
         todo_btt.innerHTML = `
                 <button class="new_task_btt">New task</button>
             `;
-        todo_btt.dataset.projectId = id;
-        listenTodoBtt(id);
+        todo_btt.dataset.projectId = getSelected();
+        listenTodoBtt();
     }
 
     function listenTodoBtt(){
-        const todo_btt = document.querySelector(".new_todo");
+        const todo_btt = document.querySelector(".new_task_btt");
         todo_btt.addEventListener("click",function (e){
             openDialog();
         })
     }
 
     function openDialog(){
-        
+        const todo_btt= document.querySelector(".new_todo");
+        todo_btt.innerHTML = ""
+
+        const dialog = document.querySelector(".new_task");
+        const form = document.querySelector(".new_task_form");
+
+        form.reset();
+        dialog.showModal();
+        listenNewTaskForm();
+    }
+    function listenNewTaskForm(){
+        const form = document.querySelector(".new_task_form");
+        form.addEventListener("submit",()=>
+        {
+            const data = Object.fromEntries(new FormData(form).entries());
+            console.log('submit ,',data);
+            
+            let task = new Todo(data.title,data.description,data.duedate,data.priority);
+            console.log('Task:: ,',task);
+            (new project_manager()).addTask(projectList.find(p=>p.id===getSelected()),task);
+            console.log(projectList.find(p=>p.id===getSelected()));
+            displayTodo(projectList.find(p=>p.id===getSelected()));
+            form.reset();
+        })
     }
 
     function displayTodo(project){
@@ -60,6 +85,7 @@ export function todo(id){
             div.append(title,description,duedate,priority,completed);
             todo_board.append(div);
         }
+        displayTodoBtt();
     }
     
     return {displayTodo}

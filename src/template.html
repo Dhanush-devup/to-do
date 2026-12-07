@@ -29,12 +29,32 @@
     <div class="main">
       <div class="todos">
         <div class="todo_list"></div>
-          <div class="new_todo"></div>
+          <div class="new_todo">
+            
+          </div>
+          <dialog class="new_task">
+              <form method="dialog" class="new_task_form">
+                <label for="title" >Title:</label>
+                <input type="text" name="title" class="text_ip" required >
+                <labelfor="description" >Description:</label>
+                <input type="text" name="description" class="description_ip">
+                <label for="title" >DueDate</label>
+                <input type="date" name="duedate" class="date_ip">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <button type="submit">save</button>
+              </form>
+              <button id="close_dialog">close</button>
+          </dialog>
       </div>
+      
     </div>
-    <dialog id="hello"><p>hi this is a dialog</p>
+    
 </body>
 </html>
 
 
-<button>click me</button></dialog>
