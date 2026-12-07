@@ -33,22 +33,26 @@
             
           </div>
           <dialog class="new_task">
-              <form method="dialog" class="new_task_form">
-                <label for="title" >Title:</label>
-                <input type="text" name="title" class="text_ip" required >
-                <labelfor="description" >Description:</label>
-                <input type="text" name="description" class="description_ip">
-                <label for="title" >DueDate</label>
-                <input type="date" name="duedate" class="date_ip">
-                <label for="priority">Priority</label>
-                <select id="priority" name="priority">
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                </select>
-                <button type="submit">save</button>
-              </form>
-              <button id="close_dialog">close</button>
+          <form method="dialog" class="new_task_form">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description">
+
+            <label for="duedate">Due date</label>
+            <input type="date" id="duedate" name="duedate">
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+
+            <button type="submit">Save</button>
+          </form>
+          <button class="close_dialog">Close</button>
           </dialog>
       </div>
       

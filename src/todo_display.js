@@ -1,53 +1,47 @@
-// we have to handle all the display , modification , deletion logic for the main part of the part which is todo .
-// it starts with selecting the project .
+// todo_display.js — DOM for the main area: the todo list, the New task button and the dialog
 
 import { Todo } from "./class.js";
 import { projectList } from "./index.js";
 import { getSelected, project_manager } from "./projectManager.js";
 
 export function todo(){
-    function displayTodoBtt(){
+    const dialog = document.querySelector(".new_task");
+    const form = document.querySelector(".new_task_form");
 
-        const todo_btt= document.querySelector(".new_todo");
-        todo_btt.innerHTML = `
-                <button class="new_task_btt">New task</button>
-            `;
-        todo_btt.dataset.projectId = getSelected();
-        listenTodoBtt();
+    // Call ONCE on page load. Every addEventListener call adds another listener,
+    // so attaching inside openDialog() made each submit run 2, 3, 4... times.
+    function init(){
+        displayTodoBtt();
+        listenNewTaskForm();
+        listenCloseBtt();
     }
 
-    function listenTodoBtt(){
-        const todo_btt = document.querySelector(".new_task_btt");
-        todo_btt.addEventListener("click",function (e){
-            openDialog();
-        })
+    function displayTodoBtt(){
+        const todo_btt = document.querySelector(".new_todo");
+        todo_btt.innerHTML = `<button class="new_task_btt">New task</button>`;
+        todo_btt.querySelector(".new_task_btt").addEventListener("click", openDialog);
     }
 
     function openDialog(){
-        const todo_btt= document.querySelector(".new_todo");
-        todo_btt.innerHTML = ""
-
-        const dialog = document.querySelector(".new_task");
-        const form = document.querySelector(".new_task_form");
-
         form.reset();
         dialog.showModal();
-        listenNewTaskForm();
     }
+
+    function listenCloseBtt(){
+        document.querySelector(".close_dialog").addEventListener("click", () => dialog.close());
+    }
+
     function listenNewTaskForm(){
-        const form = document.querySelector(".new_task_form");
-        form.addEventListener("submit",()=>
-        {
+        // method="dialog" on the form closes the dialog for us after submit
+        form.addEventListener("submit", () => {
             const data = Object.fromEntries(new FormData(form).entries());
-            console.log('submit ,',data);
-            
-            let task = new Todo(data.title,data.description,data.duedate,data.priority);
-            console.log('Task:: ,',task);
-            (new project_manager()).addTask(projectList.find(p=>p.id===getSelected()),task);
-            console.log(projectList.find(p=>p.id===getSelected()));
-            displayTodo(projectList.find(p=>p.id===getSelected()));
-            form.reset();
-        })
+            const project = projectList.find(p => p.id === getSelected());
+            if (!project) return;
+
+            const task = Todo(data.title, data.description, data.duedate, data.priority);
+            project_manager().addTask(project, task);
+            displayTodo(project);
+        });
     }
 
     function displayTodo(project){
@@ -57,14 +51,15 @@ export function todo(){
         const project_name = document.createElement("h2");
         project_name.textContent = project.name;
         todo_board.append(project_name);
-        if (project.todos.length == 0)  {
-            const description = document.createElement("p");
-            description.textContent = "No todos in this project ...";
-            todo_board.append(description);
-            return ;
+
+        if (project.todos.length === 0){
+            const empty = document.createElement("p");
+            empty.textContent = "No todos in this project ...";
+            todo_board.append(empty);
+            return;
         }
 
-        for (let todo of project.todos ){
+        for (let todo of project.todos){
             const div = document.createElement("div");
             div.classList.add("todo_card");
             const title = document.createElement("h3");
@@ -81,12 +76,11 @@ export function todo(){
             description.textContent = todo.description;
             duedate.textContent = todo.dueDate;
             priority.textContent = todo.priority;
-            completed.textContent  = todo.completed;
-            div.append(title,description,duedate,priority,completed);
+            completed.textContent = todo.completed;
+            div.append(title, description, duedate, priority, completed);
             todo_board.append(div);
         }
-        displayTodoBtt();
     }
-    
-    return {displayTodo}
+
+    return { init, displayTodo };
 }
