@@ -27,10 +27,12 @@ export function todo(){
     function openDialog(){
         form.reset();
         dialog.showModal();
+        editingId = null;
     }
 
     function listenCloseBtt(){
         document.querySelector(".close_dialog").addEventListener("click", () => dialog.close());
+        
     }
 
     function listenNewTaskForm(){
@@ -112,7 +114,7 @@ export function todo(){
             completed.textContent = todo.completed;
             edit_btt.textContent = "Edit";
             del_btt.textContent = "DELETE";
-            div.append(title, description, duedate, priority, completed,checkbox,edit_btt,del_btt);
+            div.append(title, description, duedate, priority, checkbox,edit_btt,del_btt);
             todo_board.append(div);
         }
     }
