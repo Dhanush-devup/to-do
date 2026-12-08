@@ -1,7 +1,9 @@
 //project.js  logic part of the prject ...
 import {Todo , Project} from "./class.js";
-import { add_project,projectList } from "./index.js";
+import { add_project,allprojects,projectList } from "./index.js";
 import {  displayProjects } from "./projectForm.js";
+import { todo } from "./todo_display.js";
+
 
 
 let selectedProject = null;   // null = "All projects"
@@ -29,6 +31,11 @@ export function project_list_manager(){
 
                 if (index !== -1) {
                     projectList.splice(index, 1);
+                }
+
+                if (id === getSelected()){
+                setSelected(allprojects.id);
+                todo().displayTodo(projectList.find(p=>p.id===getSelected()));
                 }
             }
         }

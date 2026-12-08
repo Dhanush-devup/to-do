@@ -6,7 +6,7 @@ import { setSelected } from "./projectManager.js";
 import { todo } from "./todo_display.js";
 
 export let projectList = [];
-let allprojects = Project("All projects", true);
+export let allprojects = Project("All projects", true);
 projectList.push(allprojects);
 setSelected(allprojects.id);
 
