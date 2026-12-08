@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "webpack serve",
-    "build": "webpack"    
+    "build": "webpack"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +20,8 @@
     "webpack": "^5.108.4",
     "webpack-cli": "^7.2.1",
     "webpack-dev-server": "^6.0.0"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
   }
 }

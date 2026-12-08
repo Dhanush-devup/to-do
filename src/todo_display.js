@@ -1,5 +1,5 @@
 // todo_display.js — DOM for the main area: the todo list, the New task button and the dialog
-
+import { format, parseISO } from "date-fns";
 import { Todo } from "./class.js";
 import { projectList } from "./index.js";
 import { getSelected, project_manager } from "./projectManager.js";
@@ -83,7 +83,9 @@ export function todo(){
 
             title.textContent = todo.title;
             description.textContent = todo.description;
-            duedate.textContent = todo.dueDate;
+
+            let date = todo.dueDate?  format(parseISO(todo.dueDate),"do MMM") : "No due date!";
+            duedate.textContent = date;
             priority.textContent = todo.priority;
             completed.textContent = todo.completed;
             edit_btt.textContent = "Edit";
