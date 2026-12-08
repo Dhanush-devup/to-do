@@ -1,6 +1,6 @@
 //project.js  logic part of the prject ...
 import {Todo , Project} from "./class.js";
-import { add_project,allprojects,projectList } from "./index.js";
+import { add_project,allprojects,projectList,save } from "./index.js";
 import {  displayProjects } from "./projectForm.js";
 import { todo } from "./todo_display.js";
 
@@ -23,6 +23,7 @@ export function project_list_manager(){
                 project.name = name;
             }
         }
+        save();
     }
     function delProject(id){
         for (let project of projectList){
@@ -39,6 +40,7 @@ export function project_list_manager(){
                 }
             }
         }
+        save();
     }
     return {rename,delProject};
 }
@@ -54,9 +56,11 @@ export function project_manager( ){
                 project.todos.splice(i,1);
             }
         }
+        save();
     }
     function addTask(project,task){
         project.todos.push(task);
+        save();
     }
     function editTask (project , todoId , updates){
         const todo = project.todos.find(t => t.id===todoId);
@@ -66,12 +70,14 @@ export function project_manager( ){
             const allowed = ["title", "description", "dueDate", "priority"];
             if (allowed.includes(key)) todo[key] = value ;
         }
+        save();
     }
     function toggleComplete(project , todoId){
         const todo = project.todos.find(t=>t.id===todoId);
         if (!todo) return ;
 
         todo.completed = !todo.completed;
+        save();
     }
     return {viewTodo,delTask,addTask,editTask,toggleComplete};
 }

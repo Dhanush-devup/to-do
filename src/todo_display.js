@@ -1,7 +1,7 @@
 // todo_display.js — DOM for the main area: the todo list, the New task button and the dialog
 import { format, parseISO } from "date-fns";
 import { Todo } from "./class.js";
-import { projectList } from "./index.js";
+import { projectList , save } from "./index.js";
 import { getSelected, project_manager } from "./projectManager.js";
 
 let editingId = null;
@@ -58,6 +58,7 @@ export function todo(){
                 todo.description = data.description;
                 todo.dueDate = data.duedate;
                 todo.priority = data.priority;
+                save();
                 editingId = null;
             }
             displayTodo(project);
