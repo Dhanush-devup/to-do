@@ -74,6 +74,11 @@ export function todo(){
             const completed = document.createElement("p");
             completed.classList.add("todo_complete_status");
 
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = todo.completed;
+            checkbox.classList.add("checkbox");
+
             const edit_btt = document.createElement("button");
             edit_btt.classList.add("todo_edit_btt");
 
@@ -90,7 +95,7 @@ export function todo(){
             completed.textContent = todo.completed;
             edit_btt.textContent = "Edit";
             del_btt.textContent = "DELETE";
-            div.append(title, description, duedate, priority, completed,edit_btt,del_btt);
+            div.append(title, description, duedate, priority, completed,checkbox,edit_btt,del_btt);
             todo_board.append(div);
         }
     }
@@ -99,17 +104,25 @@ export function todo(){
     function listenTodoList(){
         const todo_list = document.querySelector(".todo_list");
         todo_list.addEventListener('click',function(e){
+            let project = projectList.find(p=> p.id === getSelected());
+            let item = e.target.closest(".todo_card");
+            if (!item) return ;
+            let todo_id = item.dataset.todo_id;
             if (e.target.classList.contains('todo_edit_btt')){
 
             }
             else if (e.target.classList.contains('todo_delete_btt')){
-                let project = projectList.find(p=> p.id === getSelected());
-                let todo_id = (e.target.closest(".todo_card")).dataset.todo_id;
                 project_manager().delTask(project,todo_id);
                 displayTodo(project);
+            }
+            else if (e.target.classList.contains("checkbox")){
+                project_manager().toggleComplete(project , todo_id);
+                console.log("complete is changed!!");
+                
             }
         })
     }
 
+    
     return { init, displayTodo };
 }
