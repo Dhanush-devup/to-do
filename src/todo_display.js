@@ -4,6 +4,7 @@ import { Todo } from "./class.js";
 import { projectList } from "./index.js";
 import { getSelected, project_manager } from "./projectManager.js";
 
+let editingId = null;
 export function todo(){
     const dialog = document.querySelector(".new_task");
     const form = document.querySelector(".new_task_form");
@@ -39,8 +40,24 @@ export function todo(){
             const project = projectList.find(p => p.id === getSelected());
             if (!project) return;
 
+            if (!editingId){ // adding new task
             const task = Todo(data.title, data.description, data.duedate, data.priority);
             project_manager().addTask(project, task);
+            }
+            else { //editing the old task 
+                //find todo 
+                let todo_id = editingId;
+                let todos = project.todos;
+                let todo = todos.find(t=>t.id === todo_id);
+
+
+                //apply all the new updated values whicah are titile descritopn due date prirorty 
+                todo.title = data.title;
+                todo.description = data.description;
+                todo.dueDate = data.duedate;
+                todo.priority = data.priority;
+                editingId = null;
+            }
             displayTodo(project);
         });
     }
@@ -109,7 +126,19 @@ export function todo(){
             if (!item) return ;
             let todo_id = item.dataset.todo_id;
             if (e.target.classList.contains('todo_edit_btt')){
+                editingId = todo_id;
+                let todo = project.todos.find(t=>t.id===editingId);
+                // fill the form 
+                form.elements.title.value = todo.title;
+                form.elements.description.value = todo.description;
+                form.elements.duedate.value = todo.dueDate;
+                form.elements.priority.value = todo.priority;
 
+
+                //show modal
+                dialog.showModal();
+
+                
             }
             else if (e.target.classList.contains('todo_delete_btt')){
                 project_manager().delTask(project,todo_id);
