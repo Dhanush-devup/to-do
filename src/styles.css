@@ -75,7 +75,7 @@ header h1{
 .main{
     grid-row: 2 / 3;
     grid-column: 2 / 3;
-    /* border: 2px solid green; */
+    padding: 3rem 4rem;
 }
 
 
@@ -224,4 +224,20 @@ header h1{
     width: 1.125rem;
     height: 1.125rem;
     opacity: 0.6;
+}
+
+.todo_list {
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.todo_list h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3a3532;
+    margin-bottom: 1rem;
+}
+.todo_list > p {
+    color: #7a6f6a;
 }

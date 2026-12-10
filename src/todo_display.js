@@ -86,6 +86,7 @@ export function todo(){
             div.dataset.todo_id = todo.id;
             const title = document.createElement("h3");
             const description = document.createElement("p");
+
             description.classList.add("todo_description");
             const duedate = document.createElement("p");
             duedate.classList.add("todo_duedate");
@@ -93,6 +94,10 @@ export function todo(){
             priority.classList.add("todo_priority");
             const completed = document.createElement("p");
             completed.classList.add("todo_complete_status");
+
+            const text = document.createElement("div");
+            text.classList.add("todo_text");
+
 
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
@@ -115,7 +120,8 @@ export function todo(){
             completed.textContent = todo.completed;
             edit_btt.textContent = "Edit";
             del_btt.textContent = "DELETE";
-            div.append(title, description, duedate, priority, checkbox,edit_btt,del_btt);
+            text.append(title,description);
+            div.append(checkbox, text, priority, duedate, edit_btt, del_btt);
             todo_board.append(div);
         }
     }
