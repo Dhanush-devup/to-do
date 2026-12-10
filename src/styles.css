@@ -99,9 +99,32 @@ header h1{
 
 .todo_card{
     display: flex;
-    flex-direction: column;
-    border: 2px solid black ;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ece4df;
+    border-radius: 0.5rem;
+    background: white;
+    
 }
+
+.todo_card .todo_text{
+    flex: 1;
+}
+.todo_text h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.todo_description {
+    font-size: 0.8rem;
+    color: #7a6f6a;
+}
+.todo_duedate {
+    font-size: 0.8rem;
+    color: #7a6f6a;
+}
+
 
 
 .sidebar{
@@ -241,3 +264,14 @@ header h1{
 .todo_list > p {
     color: #7a6f6a;
 }
+
+.todo_priority {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    text-transform: capitalize;
+}
+
+.todo_priority.high   { background: #f3d9d9; color: #8a1f1f; }
+.todo_priority.medium { background: #fdf1d8; color: #7a5410; }
+.todo_priority.low    { background: #e4efe0; color: #3c6b2f; }

@@ -3,6 +3,8 @@ import { format, parseISO } from "date-fns";
 import { Todo } from "./class.js";
 import { projectList , save } from "./index.js";
 import { getSelected, project_manager } from "./projectManager.js";
+import editIcon from "./icons/edit.svg";
+import trashIcon from "./icons/trash.svg";
 
 let editingId = null;
 export function todo(){
@@ -92,6 +94,7 @@ export function todo(){
             duedate.classList.add("todo_duedate");
             const priority = document.createElement("p");
             priority.classList.add("todo_priority");
+            priority.classList.add(todo.priority);
             const completed = document.createElement("p");
             completed.classList.add("todo_complete_status");
 
@@ -118,8 +121,25 @@ export function todo(){
             duedate.textContent = date;
             priority.textContent = todo.priority;
             completed.textContent = todo.completed;
-            edit_btt.textContent = "Edit";
-            del_btt.textContent = "DELETE";
+            
+            
+            const edit_img = document.createElement("img");
+            edit_img.src = editIcon;
+            edit_img.alt = "";
+            edit_btt.append(edit_img);
+            edit_btt.setAttribute("aria-label", "Edit task");
+            edit_btt.classList.add("btt");
+
+            const del_img = document.createElement("img");
+            del_img.src = trashIcon;
+            del_img.alt = "";
+            del_btt.append(del_img);
+            del_btt.setAttribute("aria-label", "Delete task");
+            del_btt.classList.add("btt");
+
+
+
+
             text.append(title,description);
             div.append(checkbox, text, priority, duedate, edit_btt, del_btt);
             todo_board.append(div);
@@ -134,7 +154,7 @@ export function todo(){
             let item = e.target.closest(".todo_card");
             if (!item) return ;
             let todo_id = item.dataset.todo_id;
-            if (e.target.classList.contains('todo_edit_btt')){
+            if (e.target.closest('.todo_edit_btt')){
                 editingId = todo_id;
                 let todo = project.todos.find(t=>t.id===editingId);
                 // fill the form 
@@ -149,7 +169,7 @@ export function todo(){
 
                 
             }
-            else if (e.target.classList.contains('todo_delete_btt')){
+            else if (e.target.closest('.todo_delete_btt')){
                 project_manager().delTask(project,todo_id);
                 displayTodo(project);
             }
