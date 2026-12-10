@@ -275,3 +275,19 @@ header h1{
 .todo_priority.high   { background: #f3d9d9; color: #8a1f1f; }
 .todo_priority.medium { background: #fdf1d8; color: #7a5410; }
 .todo_priority.low    { background: #e4efe0; color: #3c6b2f; }
+
+
+.checkbox {
+    accent-color: #c0714f;
+    width: 1.125rem;
+    height: 1.125rem;
+    cursor: pointer;
+}
+
+.todo_card.completed .todo_text {
+    opacity: 0.5;
+}
+
+.todo_card.completed h3 {
+    text-decoration: line-through;
+}

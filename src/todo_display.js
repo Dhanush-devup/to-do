@@ -85,6 +85,9 @@ export function todo(){
         for (let todo of project.todos){
             const div = document.createElement("div");
             div.classList.add("todo_card");
+            if (todo.completed) {
+                div.classList.add("completed");
+            }
             div.dataset.todo_id = todo.id;
             const title = document.createElement("h3");
             const description = document.createElement("p");
@@ -175,7 +178,7 @@ export function todo(){
             }
             else if (e.target.classList.contains("checkbox")){
                 project_manager().toggleComplete(project , todo_id);
-                console.log("complete is changed!!");
+                displayTodo(project);
                 
             }
         })
