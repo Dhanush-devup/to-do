@@ -31,7 +31,7 @@ body{
     display: grid;
 
     grid-template-columns: 1fr 4fr;
-    grid-template-rows: clamp(100px, 10vh, 200px) 1fr;
+    grid-template-rows: clamp(100px, 10vh, 200px) 1fr  5vh;
     color: #4a4440;
 
 
@@ -305,4 +305,103 @@ header h1{
 
 .new_task_btt:hover {
     background: #f6e3d9;
+}
+
+/* The dialog box */
+.new_task {
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    width: min(90vw, 26rem);
+    margin: auto;
+}
+
+/* Darken the page behind it */
+.new_task::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* Stack labels and inputs */
+.new_task_form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.new_task_form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.new_task_form input,
+.new_task_form select {
+    padding: 0.5rem;
+    border: 1px solid #e2b8a6;
+    border-radius: 0.375rem;
+    font: inherit;
+}
+
+.new_task_form input:focus,
+.new_task_form select:focus {
+    border-color: #c0714f;
+    outline: none;
+}
+
+/* Save: accent, full width */
+.new_task_form button[type="submit"] {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background: #c0714f;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.375rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.new_task_form button[type="submit"]:hover {
+    background: #a65d3e;
+}
+
+/* Close: quiet, full width below Save */
+.close_dialog {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #ece4df;
+    border-radius: 0.375rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.footer {
+    grid-row: 3;
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem;
+    background: #faf6f3;
+    border-top: 1px solid #ece4df;
+    font-size: 0.85rem;
+}
+
+.footer a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #7a6f6a;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #c0714f;
+}
+
+.footer_icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    opacity: 0.7;
 }
