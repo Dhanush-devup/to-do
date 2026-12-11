@@ -1,6 +1,6 @@
 //index.js
 import "./styles.css";
-import { Project } from "./class.js";
+import { Project , Todo} from "./class.js";
 import { listenProjectForm, displayProjects, modifyProjects } from "./projectForm.js";
 import { setSelected } from "./projectManager.js";
 import { todo } from "./todo_display.js";
@@ -15,39 +15,50 @@ if (saved){
     console.error("Saved data was corrupt, starting fresh");
   }
 }
-if (projectList.length == 0){
-     // All Projects section
+
+if (projectList.length == 0) {
+
+    // Helper function to generate future due dates
+    function getDueDate(daysFromToday) {
+        const date = new Date();
+        date.setDate(date.getDate() + daysFromToday);
+
+        // Return YYYY-MM-DD format required by your date input
+        return date.toISOString().split("T")[0];
+    }
+
+    // All Projects section
     allprojects = Project("All projects", true);
 
     allprojects.todos.push(
         Todo(
             "Complete DSA assignment",
             "Solve the pending data structures problems.",
-            "",
+            getDueDate(1),
             "high"
         ),
         Todo(
             "Revise JavaScript concepts",
             "Review promises, async/await and array methods.",
-            "",
+            getDueDate(2),
             "medium"
         ),
         Todo(
             "Read lecture notes",
             "Go through today's class notes.",
-            "",
+            getDueDate(3),
             "low"
         ),
         Todo(
             "Update GitHub portfolio",
             "Push the latest project changes to GitHub.",
-            "",
+            getDueDate(4),
             "medium"
         ),
         Todo(
             "Prepare for upcoming assessment",
             "Revise important topics and practice questions.",
-            "",
+            getDueDate(5),
             "high"
         )
     );
@@ -61,31 +72,31 @@ if (projectList.length == 0){
         Todo(
             "Design homepage",
             "Create the initial layout and visual design.",
-            "",
+            getDueDate(1),
             "high"
         ),
         Todo(
             "Create responsive navbar",
             "Make the navigation work on mobile and desktop.",
-            "",
+            getDueDate(2),
             "medium"
         ),
         Todo(
             "Build projects section",
             "Display completed projects with descriptions.",
-            "",
+            getDueDate(4),
             "medium"
         ),
         Todo(
             "Add contact form",
             "Create a form for visitors to contact me.",
-            "",
+            getDueDate(6),
             "low"
         ),
         Todo(
             "Deploy website",
             "Deploy the completed website using Vercel.",
-            "",
+            getDueDate(8),
             "high"
         )
     );
@@ -94,7 +105,6 @@ if (projectList.length == 0){
 
     save();
 }
-
 allprojects = projectList.find(p => p.isAll);
 setSelected(allprojects.id);
 
